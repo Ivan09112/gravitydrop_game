@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gravity Drop — Аркадная Физическая Игра нового поколения</title>
+  <meta name="description"
+    content="Официальный промо-сайт игры Gravity Drop. Управление гравитацией, вращение поля и физические головоломки. Попробуйте прямо сейчас.">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="cursor-glow" id="glow-element"></div>
+
+  <header id="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-symbol">G</div>
+        <span class="logo-text">Gravity Drop</span>
+      </a>
+      <nav>
+        <a href="index.html" class="active">Главная</a>
+        <a href="mechanics.html">Вращение диска</a>
+        <a href="sandbox.html">Физическая песочница</a>
+      </nav>
+      <a href="sandbox.html" class="btn btn-primary">Играть в Demo</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="glow-orb orb-purple"></div>
+      <div class="glow-orb orb-cyan"></div>
+
+      <div class="badge">
+        <div class="badge-dot"></div>
+        <span>Игровой хит 2026 года</span>
+      </div>
+
+      <h1>
+        <span class="grad-text">Покори законы физики.</span><br>
+        Измени гравитацию.
+      </h1>
+
+      <p class="hero-sub">
+        Gravity Drop — это инновационная физическая головоломка, где ваше главное оружие — контроль вектора притяжения и
+        вращение пространства.
+      </p>
+
+      <div class="hero-actions">
+        <a href="sandbox.html" class="btn btn-primary">Перейти к Sandbox</a>
+        <a href="mechanics.html" class="btn btn-outline">Изучить механики</a>
+      </div>
+
+      <div class="keyboard-hint-banner">
+        <span>🎮 Управляйте фоном: Двигайте <strong>мышью</strong> для притяжения звезд, нажимайте <kbd>Space</kbd> для
+          отталкивания и стрелки <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> для порывов гравитационного
+          ветра!</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a href="index.html" class="footer-logo">
+        <div class="footer-logo-dot"></div>
+        <span>Gravity Drop Spec Project</span>
+      </a>
+      <p>&copy; 2026 Gravity Drop. Все права защищены.</p>
+      <div class="footer-links">
+        <a href="index.html">Главная</a>
+        <a href="mechanics.html">Механики</a>
+        <a href="sandbox.html">Песочница</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="particles.js"></script>
+  <script>
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    const glow = document.getElementById('glow-element');
+    document.addEventListener('mousemove', (e) => {
+      glow.style.opacity = '1';
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+    document.addEventListener('mouseleave', () => {
+      glow.style.opacity = '0';
+    });
+  </script>
+</body>
+
+</html>

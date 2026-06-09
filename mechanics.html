@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gravity Drop — Игровые механики и диск гравитации</title>
+  <meta name="description"
+    content="Интерактивное вращение игрового поля Gravity Drop. Поворачивайте лабиринт мышью или клавиатурой, чтобы провести шары к выходу.">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="cursor-glow" id="glow-element"></div>
+
+  <header id="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-symbol">G</div>
+        <span class="logo-text">Gravity Drop</span>
+      </a>
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="mechanics.html" class="active">Вращение диска</a>
+        <a href="sandbox.html">Физическая песочница</a>
+      </nav>
+      <a href="sandbox.html" class="btn btn-primary">Играть в Demo</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="section-intro">
+        <div class="badge">Вращение Пространства</div>
+        <h2>Вращайте Игровой Диск</h2>
+        <p>Используйте мышь или клавиатуру, чтобы поворачивать круглую платформу. Шары внутри реагируют на импульс
+          вращения и центробежную силу.</p>
+      </div>
+
+      <div class="interactive-demo-container">
+        <div class="disc-wrapper">
+          <div class="disc-overlay-ring"></div>
+          <div class="disc-canvas-container" id="disc-container">
+            <canvas id="disc-canvas" width="400" height="400"></canvas>
+          </div>
+        </div>
+
+        <div class="demo-sidebar">
+          <div class="control-panel">
+            <h3>Управление</h3>
+            <div class="instruction-step">
+              <div class="step-num">🖱️</div>
+              <div class="step-details">
+                <h4>Мышь (Drag & Spin)</h4>
+                <p>Зажмите левую кнопку мыши на диске и крутите его по кругу, чтобы придать вращающий импульс.</p>
+              </div>
+            </div>
+
+            <div class="instruction-step">
+              <div class="step-num">⌨️</div>
+              <div class="step-details">
+                <h4>Клавиатура (Keys)</h4>
+                <p>Нажимайте <kbd>A</kbd> для вращения влево, <kbd>D</kbd> для вращения вправо. Нажмите <kbd>R</kbd> для
+                  сброса симуляции.</p>
+              </div>
+            </div>
+
+            <div class="status-badge">
+              <div class="status-dot"></div>
+              <span id="angle-status">Угол диска: 0°</span>
+            </div>
+
+            <div class="status-badge"
+              style="margin-top: 10px; background: rgba(139, 92, 246, 0.1); border-color: rgba(139, 92, 246, 0.2); color: var(--accent-purple);">
+              <div class="status-dot"
+                style="background-color: var(--accent-purple); box-shadow: 0 0 8px var(--accent-purple);"></div>
+              <span id="rotation-status">Вращение: Статично</span>
+            </div>
+          </div>
+
+          <div class="control-panel">
+            <h3>Параметры симуляции</h3>
+            <div class="settings-group">
+              <div class="setting-row">
+                <span class="setting-label">Количество сфер</span>
+                <span class="setting-label" id="balls-count" style="color: #fff; font-weight: 700;">8</span>
+              </div>
+              <div class="setting-row">
+                <span class="setting-label">Центробежная сила</span>
+                <span class="setting-label" style="color: var(--accent-cyan); font-weight: 700;">Вкл
+                  (Динамическая)</span>
+              </div>
+              <div class="setting-row">
+                <span class="setting-label">Гравитация</span>
+                <span class="setting-label" style="color: var(--accent-purple); font-weight: 700;">1.0g (Направление:
+                  Вниз)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a href="index.html" class="footer-logo">
+        <div class="footer-logo-dot"></div>
+        <span>Gravity Drop Spec Project</span>
+      </a>
+      <p>&copy; 2026 Gravity Drop. Все права защищены.</p>
+      <div class="footer-links">
+        <a href="index.html">Главная</a>
+        <a href="mechanics.html">Механики</a>
+        <a href="sandbox.html">Песочница</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="particles.js"></script>
+  <script src="mechanics.js"></script>
+  <script>
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    const glow = document.getElementById('glow-element');
+    document.addEventListener('mousemove', (e) => {
+      glow.style.opacity = '1';
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+    document.addEventListener('mouseleave', () => {
+      glow.style.opacity = '0';
+    });
+  </script>
+</body>
+
+</html>

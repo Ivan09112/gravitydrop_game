@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gravity Drop — Физическая песочница и лаборатория</title>
+  <meta name="description"
+    content="Интерактивная физическая песочница на JS. Спавните неоновые шары и коробки кликом мыши, меняйте направление гравитации клавиатурой.">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="cursor-glow" id="glow-element"></div>
+
+  <header id="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-symbol">G</div>
+        <span class="logo-text">Gravity Drop</span>
+      </a>
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="mechanics.html">Вращение диска</a>
+        <a href="sandbox.html" class="active">Физическая песочница</a>
+      </nav>
+      <a href="sandbox.html" class="btn btn-primary">Играть в Demo</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="section-intro">
+        <div class="badge">Лаборатория гравитации</div>
+        <h2>Физическая Песочница</h2>
+        <p>Экспериментируйте с физикой твердых тел. Создавайте объекты и управляйте всемирным тяготением на лету!</p>
+      </div>
+
+      <div class="sandbox-grid">
+        <div class="sandbox-controls">
+          <div class="sandbox-sidebar-card">
+            <h3>Управление Гравитацией</h3>
+            <div class="gravity-compass">
+              <div class="compass-label compass-n">N</div>
+              <div class="compass-label compass-s">S</div>
+              <div class="compass-label compass-w">W</div>
+              <div class="compass-label compass-e">E</div>
+              <div class="compass-arrow" id="gravity-arrow"></div>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--muted); text-align: center; margin-top: 10px;">
+              Используйте <kbd>↑</kbd> <kbd>←</kbd> <kbd>↓</kbd> <kbd>→</kbd> или <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd>
+              <kbd>D</kbd> для смены вектора притяжения.
+            </p>
+          </div>
+
+          <div class="sandbox-sidebar-card">
+            <h3>Параметры Спавна</h3>
+            <div class="settings-group">
+              <div class="setting-row">
+                <span class="setting-label">Тип объекта</span>
+                <select id="spawn-type"
+                  style="background: #0d0d1e; border: 1px solid var(--border); color: #fff; padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 0.85rem; outline: none; cursor: pointer;">
+                  <option value="ball">Сфера (Случайная)</option>
+                  <option value="box">Коробка (Box)</option>
+                  <option value="both">Смешанный</option>
+                </select>
+              </div>
+
+              <div class="setting-row">
+                <span class="setting-label">Размер объектов</span>
+                <input type="range" id="spawn-size" min="10" max="40" value="20"
+                  style="accent-color: var(--accent-purple); cursor: pointer; width: 100px;">
+              </div>
+
+              <button class="btn btn-outline" id="btn-clear"
+                style="width: 100%; justify-content: center; font-size: 0.8rem; padding: 8px 16px;">
+                Очистить сцену <kbd style="margin-left: 8px; font-size: 0.65rem;">C</kbd>
+              </button>
+            </div>
+          </div>
+
+          <div class="sandbox-sidebar-card">
+            <h3>Горячие клавиши</h3>
+            <div class="key-shortcuts-list">
+              <div class="shortcut-item">
+                <span>Сменить гравитацию</span>
+                <span><kbd>WASD</kbd> / <kbd>Стрелки</kbd></span>
+              </div>
+              <div class="shortcut-item">
+                <span>Очистить доску</span>
+                <span><kbd>C</kbd></span>
+              </div>
+              <div class="shortcut-item">
+                <span>Сетка коллизий</span>
+                <span><kbd>G</kbd></span>
+              </div>
+              <div class="shortcut-item">
+                <span>Взрыв (Импульс)</span>
+                <span><kbd>Space</kbd></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-wrapper">
+          <div class="sandbox-hud">
+            <div class="hud-panel" id="hud-objects">Объекты: 0</div>
+            <div class="hud-panel" id="hud-gravity">Гравитация: 0.0g, 270°</div>
+            <div class="hud-panel" id="hud-grid">Отображение сетки: Выкл</div>
+          </div>
+          <canvas id="sandbox-canvas"></canvas>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a href="index.html" class="footer-logo">
+        <div class="footer-logo-dot"></div>
+        <span>Gravity Drop Spec Project</span>
+      </a>
+      <p>&copy; 2026 Gravity Drop. Все права защищены.</p>
+      <div class="footer-links">
+        <a href="index.html">Главная</a>
+        <a href="mechanics.html">Механики</a>
+        <a href="sandbox.html">Песочница</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="particles.js"></script>
+  <script src="sandbox.js"></script>
+  <script>
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    const glow = document.getElementById('glow-element');
+    document.addEventListener('mousemove', (e) => {
+      glow.style.opacity = '1';
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+    document.addEventListener('mouseleave', () => {
+      glow.style.opacity = '0';
+    });
+  </script>
+</body>
+
+</html>
